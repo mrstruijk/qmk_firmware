@@ -12,11 +12,7 @@ static bool colABPressed   = false;
 static bool encoderPressed = false;
 
 void clicked(void) {
-    // Build with `-e ENCODER_CLICK=no` to disable the click, e.g. on a board
-    // where the encoder button row (GP0) is shorted to the `m` row (GP1).
-#ifndef CHEAPINO_NO_ENCODER_CLICK
     tap_code(KC_MPLY);
-#endif
 }
 
 void turned(bool clockwise) {
@@ -43,6 +39,13 @@ void turned(bool clockwise) {
 }
 
 void fix_encoder_action(matrix_row_t current_matrix[]) {
+#ifdef CHEAPINO_NO_ENCODER
+    // Build with `-e ENCODER=no` to ignore the encoder (click and rotation),
+    // e.g. on a board where the encoder row (GP0) is shorted to the right
+    // home row (GP1): m echoes as the click, e/o as encoder A/B (turns).
+    current_matrix[ENC_ROW] = 0;
+    return;
+#endif
     matrix_row_t encoder_row = current_matrix[ENC_ROW];
 
     if (encoder_row & (COL_SHIFTER << ENC_BUTTON_COL)) {

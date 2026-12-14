@@ -8,7 +8,7 @@ SRC += encoder.c
 SRC += ghosting.c
 SRC += matrix.c
 
-# Disable the encoder click (KC_MPLY): qmk compile ... -e ENCODER_CLICK=no
-ifeq ($(strip $(ENCODER_CLICK)), no)
-    OPT_DEFS += -DCHEAPINO_NO_ENCODER_CLICK
+# Ignore the encoder (click and rotation): qmk compile ... -e ENCODER=no
+ifeq ($(strip $(ENCODER)), no)
+    OPT_DEFS += -DCHEAPINO_NO_ENCODER
 endif
