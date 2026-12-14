@@ -68,15 +68,27 @@ uint8_t get_hue(uint8_t layer) {
     }
 }
 
-layer_state_t layer_state_set_user(layer_state_t state) {
-    // Ignore layer color changes while the startup animation runs
+// Set the LED to the layer color. While Caps Lock is on, the color is
+// washed out to white (saturation 0), so Caps Lock is visible on every layer.
+static void update_led(layer_state_t state, bool caps_lock) {
+    // Ignore color changes while the startup animation runs
     if (hue_countdown > 0) {
-        return state;
+        return;
     }
 
-    uint8_t sat = rgblight_get_sat();
+    uint8_t sat = caps_lock ? 0 : _saturation;
     uint8_t val = rgblight_get_val();
     uint8_t hue = get_hue(get_highest_layer(state));
-    rgblight_sethsv(hue, sat, val);
+    rgblight_sethsv_noeeprom(hue, sat, val);  // noeeprom: no flash write on every layer change
+}
+
+layer_state_t layer_state_set_user(layer_state_t state) {
+    update_led(state, host_keyboard_led_state().caps_lock);
     return state;
+}
+
+// Called when the host reports a new Caps Lock / Num Lock state.
+bool led_update_user(led_t led_state) {
+    update_led(layer_state, led_state.caps_lock);
+    return true;
 }
