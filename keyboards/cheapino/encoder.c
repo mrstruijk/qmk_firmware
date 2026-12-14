@@ -12,7 +12,11 @@ static bool colABPressed   = false;
 static bool encoderPressed = false;
 
 void clicked(void) {
+    // Build with `-e ENCODER_CLICK=no` to disable the click, e.g. on a board
+    // where the encoder button row (GP0) is shorted to the `m` row (GP1).
+#ifndef CHEAPINO_NO_ENCODER_CLICK
     tap_code(KC_MPLY);
+#endif
 }
 
 void turned(bool clockwise) {

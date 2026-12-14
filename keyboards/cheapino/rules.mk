@@ -7,3 +7,8 @@ DEFERRED_EXEC_ENABLE = yes
 SRC += encoder.c
 SRC += ghosting.c
 SRC += matrix.c
+
+# Disable the encoder click (KC_MPLY): qmk compile ... -e ENCODER_CLICK=no
+ifeq ($(strip $(ENCODER_CLICK)), no)
+    OPT_DEFS += -DCHEAPINO_NO_ENCODER_CLICK
+endif
