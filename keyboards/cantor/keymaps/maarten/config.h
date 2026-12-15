@@ -67,3 +67,20 @@
 // any window blocks a fast Space-hold right after a letter. If stray digits appear
 // when rolling off Space, try 50.
 #define FLOW_TAP_TERM_SPACE 0
+
+// ---------------------------------------------------------------------------
+// Bootmagic: hold this key while plugging in a half to jump to the bootloader
+// (and clear EEPROM). The outer columns are broken off, so the keyboard default
+// (outer top corners, [0,0] and [4,5]) is unreachable.
+// Use the inner top keys instead: top-right of the left half, top-left of the right half.
+// Matrix positions come from keyboards/cantor/keyboard.json.
+// ---------------------------------------------------------------------------
+#undef BOOTMAGIC_ROW
+#undef BOOTMAGIC_COLUMN
+#define BOOTMAGIC_ROW 0        // left half, top row
+#define BOOTMAGIC_COLUMN 5     // left half, inner column (top-right key)
+
+#undef BOOTMAGIC_ROW_RIGHT
+#undef BOOTMAGIC_COLUMN_RIGHT
+#define BOOTMAGIC_ROW_RIGHT 4    // right half, top row (right-half rows are 4-7)
+#define BOOTMAGIC_COLUMN_RIGHT 0 // right half, inner column (top-left key)
