@@ -1,14 +1,6 @@
 #include QMK_KEYBOARD_H
 
-enum cantor_keymap_layers {
-    L_BASE = 0,
-    L_GAME,  // right above base, so the held layers below (NUM, FUN, ...) take priority over it
-    L_NAV,
-    L_NUM,
-    L_MOUSE,
-    L_FUN,
-    L_GNUM,
-};
+#include "layers.h"
 
 #define NAV MO(L_NAV)
 #define NUM MO(L_NUM)
