@@ -46,23 +46,23 @@ void keyboard_post_init_user(void) {
 // Make the builtin RGB led show different colors per layer:
 // Kanagawa color palette
 // L_BASE (0): Wave Blue
-// L_NAV (1): Spring Green
-// L_NUM (2): Autumn Yellow
-// L_MOUSE (3): Sakura Pink
-// L_FUN (4): Winter Purple
-// L_GAME (5): Samurai Red
+// L_GAME (1): Samurai Red
+// L_NAV (2): Spring Green
+// L_NUM (3): Autumn Yellow
+// L_MOUSE (4): Sakura Pink
+// L_FUN (5): Winter Purple
 uint8_t get_hue(uint8_t layer) {
     switch (layer) {
-        case 5:  // L_GAME - Samurai Red
-            return 0;    // ~0° in 0-255 scale
-        case 4:  // L_FUN - Winter Purple
+        case 5:  // L_FUN - Winter Purple
             return 191;  // ~270° in 0-255 scale
-        case 3:  // L_MOUSE - Sakura Pink
+        case 4:  // L_MOUSE - Sakura Pink
             return 234;  // ~330° in 0-255 scale
-        case 2:  // L_NUM - Autumn Yellow
+        case 3:  // L_NUM - Autumn Yellow
             return 28;   // ~40° in 0-255 scale
-        case 1:  // L_NAV - Spring Green
+        case 2:  // L_NAV - Spring Green
             return 85;   // ~120° in 0-255 scale
+        case 1:  // L_GAME - Samurai Red
+            return 0;    // ~0° in 0-255 scale
         default: // L_BASE - Wave Blue
             return 142;  // ~200° in 0-255 scale
     }
