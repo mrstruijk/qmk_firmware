@@ -24,7 +24,7 @@
 #define MOUSE MO(L_MOUSE)
 #define FUN MO(L_FUN)
 
-const uint16_t PROGMEM game_combo[] = {KC_J, KC_L, COMBO_END};
+const uint16_t PROGMEM game_combo[] = {KC_J, KC_K, COMBO_END};
 combo_t key_combos[] = {
     COMBO(game_combo, TG(L_GAME)),
 };
