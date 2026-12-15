@@ -25,6 +25,12 @@
 // Default: off. On/off switch, no value. Remove this line to go back to plain behaviour.
 #define PERMISSIVE_HOLD
 
+// Hold On Other Key Press, per key: chosen keys count as held the moment another key
+// is pressed (no need to release it first). Used only for the Shift keys, see
+// get_hold_on_other_key_press() in tap_hold.c. Default: off.
+// To enable: uncomment the line below AND the function in tap_hold.c.
+// #define HOLD_ON_OTHER_KEY_PRESS_PER_KEY
+
 // Chordal Hold ("opposite hands rule"): if you press a mod-tap and then, within
 // TAPPING_TERM, another key on the SAME hand, the mod-tap is settled as a TAP.
 // Example: rolling S then T on the left hand gives "st", never Alt+t.
@@ -48,3 +54,20 @@
 // TAPPING_TERM make deliberate mods after typing feel sluggish.
 // Set to 0 or remove the line to disable.
 #define FLOW_TAP_TERM 150
+
+// Flow Tap term for the Space/NUM thumb key, LT(L_NUM, KC_SPACE) only (see tap_hold.c).
+// Typing "!" etc. means: letter, then hold Space for NUM right away. With the full
+// FLOW_TAP_TERM (150) that Space was often forced to a plain space ("He Q" instead
+// of "He!"). This shorter window still blocks fast space-to-letter rolls from
+// turning into digits ("he2ent"), but lets a deliberate hold through sooner.
+// Default: none (Space would use FLOW_TAP_TERM, 150).
+// Lower value  (e.g. 50-70): NUM layer is reachable almost right after a letter;
+//              fast typists may get stray digits/symbols when rolling off Space.
+// Higher value (e.g. 110-150): fewer stray digits, but you must pause longer
+//              after a letter before holding Space; at 150 it behaves as before.
+// 0 disables Flow Tap for Space entirely (most accidental digits).
+// Reasonable range: min 50, max FLOW_TAP_TERM (150).
+// Set to 0: at 90, symbols typed mid-word (I'm, "(") still often failed, because
+// any window blocks a fast Space-hold right after a letter. If stray digits appear
+// when rolling off Space, try 50.
+#define FLOW_TAP_TERM_SPACE 0
