@@ -84,3 +84,16 @@
 #undef BOOTMAGIC_COLUMN_RIGHT
 #define BOOTMAGIC_ROW_RIGHT 4    // right half, top row (right-half rows are 4-7)
 #define BOOTMAGIC_COLUMN_RIGHT 0 // right half, inner column (top-left key)
+
+
+// ---------------------------------------------------------------------------
+// Mouse wheel (MS_WHLU/D/L/R), accelerated mode (QMK default mode).
+// QMK defaults in brackets.
+// ---------------------------------------------------------------------------
+#define MOUSEKEY_WHEEL_DELAY 10         // ms before first scroll step after press [10]
+#define MOUSEKEY_WHEEL_INTERVAL 120     // ms between scroll steps; lower = faster [80]
+#define MOUSEKEY_WHEEL_DELTA 1          // lines per step [1]
+#define MOUSEKEY_WHEEL_MAX_SPEED 3      // max steps per scroll action [8]
+#define MOUSEKEY_WHEEL_TIME_TO_MAX 60   // steps until max speed; lower = reaches max sooner [40]
+
+

@@ -71,3 +71,15 @@
 // any window blocks a fast Space-hold right after a letter. If stray digits appear
 // when rolling off Space, try 50.
 #define FLOW_TAP_TERM_SPACE 0
+
+
+
+// ---------------------------------------------------------------------------
+// Mouse wheel (MS_WHLU/D/L/R), accelerated mode (QMK default mode).
+// QMK defaults in brackets.
+// ---------------------------------------------------------------------------
+#define MOUSEKEY_WHEEL_DELAY 10         // ms before first scroll step after press [10]
+#define MOUSEKEY_WHEEL_INTERVAL 120     // ms between scroll steps; lower = faster [80]
+#define MOUSEKEY_WHEEL_DELTA 1          // lines per step [1]
+#define MOUSEKEY_WHEEL_MAX_SPEED 3      // max steps per scroll action [8]
+#define MOUSEKEY_WHEEL_TIME_TO_MAX 60   // steps until max speed; lower = reaches max sooner [40]
