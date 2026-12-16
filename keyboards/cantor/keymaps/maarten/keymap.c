@@ -22,7 +22,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      // ├────────┼───────────────┼───────────────┼───────────────┼───────────────┼───────────────┤   ├───────────────┼───────────────┼───────────────┼───────────────┼───────────────┼────────┤
         KC_LSFT,  KC_Z,           KC_X,           KC_C,           KC_D,           KC_V,               KC_K,           KC_H,           KC_COMMA,       KC_DOT,         RCTL_T(KC_SLASH),KC_RSFT,
      // ╰────────┴───────────────┴───────────────┴───────┬───────┴───────┬───────┴───────┬───────╯   ╰───────┬───────┴───────┬───────┴───────┬───────┴───────────────┴───────────────┴────────╯
-                                                 LT(L_MOUSE, KC_ESC), LT(L_NAV, KC_BSPC),  KC_F3,     MO(L_MOUSE)  , LT(L_NUM, KC_SPACE), LT(L_FUN, KC_ENTER)
+                                                    KC_ESC, LT(L_NAV, KC_BSPC), LT(L_MOUSE, KC_F3),     MO(L_MOUSE)  , LT(L_NUM, KC_SPACE), LT(L_FUN, KC_ENTER)
      //                                                  ╰───────────────┴───────────────┴───────╯   ╰───────┴───────────────┴───────────────╯
     ),
 
@@ -40,11 +40,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [L_NAV] = LAYOUT_split_3x6_3(
      // ╭────────┬───────────────┬───────────────┬───────────────┬───────────────┬───────────────╮   ╭───────────────┬───────────────┬───────────────┬───────────────┬───────────────┬────────╮
-        KC_TRNS,   KC_NO,          KC_HOME,        KC_UP,          KC_END,         KC_PGUP,            KC_NO,          KC_NO,          KC_NO,          KC_NO,          KC_NO,         KC_TRNS,
+        KC_TRNS,   KC_NO,          KC_HOME,        KC_UP,          KC_END,         KC_PGDN,            KC_PGDN,          KC_NO,          KC_NO,          KC_NO,          KC_NO,         KC_TRNS,
      // ├────────┼───────────────┼───────────────┼───────────────┼───────────────┼───────────────┤   ├───────────────┼───────────────┼───────────────┼───────────────┼───────────────┼────────┤
-        KC_TRNS,   KC_LCTL,        KC_LEFT,        KC_DOWN,        KC_RIGHT,       KC_PGDN,            KC_NO,          KC_LSFT,        KC_LALT,        KC_LGUI,        KC_LCTL,       KC_TRNS,
+        KC_TRNS,   KC_LCTL,        KC_LEFT,        KC_DOWN,        KC_RIGHT,       KC_NO,              KC_NO,            KC_LSFT,        KC_LALT,        KC_LGUI,        KC_LCTL,       KC_TRNS,
      // ├────────┼───────────────┼───────────────┼───────────────┼───────────────┼───────────────┤   ├───────────────┼───────────────┼───────────────┼───────────────┼───────────────┼────────┤
-        KC_TRNS,   KC_NO,          KC_NO,          KC_NO,          KC_NO,          KC_NO,              KC_NO,          KC_NO,          KC_TRNS,        KC_TRNS,        KC_TRNS,       KC_TRNS,
+        KC_TRNS,   KC_NO,          KC_NO,          KC_NO,          KC_NO,          KC_PGUP,            KC_PGUP,          KC_NO,          KC_TRNS,        KC_TRNS,        KC_TRNS,       KC_TRNS,
      // ╰────────┴───────────────┴───────────────┴───────┬───────┴───────┬───────┴───────┬───────╯   ╰───────┬───────┴───────┬───────┴───────┬───────┴───────────────┴───────────────┴────────╯
                                                             KC_TRNS,          KC_TRNS,    KC_TRNS,    KC_TRNS,    KC_TRNS,        KC_TRNS
      //                                                  ╰───────────────┴───────────────┴───────╯   ╰───────┴───────────────┴───────────────╯
@@ -64,11 +64,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [L_MOUSE] = LAYOUT_split_3x6_3(
      // ╭────────┬───────────────┬───────────────┬───────────────┬───────────────┬───────────────╮   ╭───────────────┬───────────────┬───────────────┬───────────────┬───────────────┬────────╮
-        KC_TRNS,   MS_BTN3,        MS_BTN2,        MS_UP,          MS_BTN1,        MS_WHLD,            MS_WHLD,        MS_BTN1,        MS_UP,          MS_BTN2,        MS_BTN3,       KC_TRNS,
+        KC_TRNS,   MS_BTN3,        MS_BTN2,        MS_UP,          MS_BTN1,        MS_WHLU,            MS_WHLU,        MS_BTN1,        MS_UP,          MS_BTN2,        MS_BTN3,       KC_TRNS,
      // ├────────┼───────────────┼───────────────┼───────────────┼───────────────┼───────────────┤   ├───────────────┼───────────────┼───────────────┼───────────────┼───────────────┼────────┤
-        KC_TRNS,   MS_BTN4,        MS_LEFT,        MS_DOWN,        MS_RGHT,        MS_WHLR,            MS_WHLR,        MS_LEFT,        MS_DOWN,        MS_RGHT,        MS_BTN4,       KC_TRNS,
+        KC_TRNS,   MS_WHLL,        MS_LEFT,        MS_DOWN,        MS_RGHT,        MS_WHLR,            MS_WHLL,        MS_LEFT,        MS_DOWN,        MS_RGHT,        MS_WHLR,       KC_TRNS,
      // ├────────┼───────────────┼───────────────┼───────────────┼───────────────┼───────────────┤   ├───────────────┼───────────────┼───────────────┼───────────────┼───────────────┼────────┤
-        KC_TRNS,   MS_BTN5,        MS_WHLU,        KC_NO,          MS_WHLD,        MS_WHLU,            MS_WHLU,        MS_WHLU,        KC_NO,          MS_WHLD,        MS_BTN5,       KC_TRNS,
+        KC_TRNS,   MS_BTN4,        MS_WHLU,        KC_NO,          MS_WHLD,        MS_WHLD,            MS_WHLD,        KC_NO,          KC_NO,          KC_NO,          MS_BTN4,       KC_TRNS,
      // ╰────────┴───────────────┴───────────────┴───────┬───────┴───────┬───────┴───────┬───────╯   ╰───────┬───────┴───────┬───────┴───────┬───────┴───────────────┴───────────────┴────────╯
                                                             KC_TRNS,          KC_TRNS,    KC_TRNS,    KC_TRNS,    KC_TRNS,        KC_TRNS
      //                                                  ╰───────────────┴───────────────┴───────╯   ╰───────┴───────────────┴───────────────╯
